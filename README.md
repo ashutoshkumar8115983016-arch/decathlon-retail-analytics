@@ -20,7 +20,7 @@ To build a single-page executive dashboard that answers:
 
 ## 🖥️ Dashboard Preview
 
-![Decathlon Retail Performance Dashboard](dashboard.png)
+![Decathlon Retail Performance Dashboard](Performance Overview.png)
 
 *(Screenshot ko repo me `dashboard.png` naam se upload kar dena)*
 
