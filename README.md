@@ -2,11 +2,11 @@
 
 An interactive Power BI dashboard analyzing **retail sales, profitability, and year-over-year performance** for Decathlon India, built with a star-schema data model and 30+ custom DAX measures.
 
-> ⚠️ **Note:** This is a learning/practice project built by following a tutorial. The dataset and business scenario are used for educational purposes only.
+> **Note:** This is a learning/practice project built by following a tutorial. The dataset and business scenario are used for educational purposes only.
 
 ---
 
-## 🎯 Project Objective
+## Project Objective
 
 To build a single-page executive dashboard that answers:
 
@@ -18,15 +18,13 @@ To build a single-page executive dashboard that answers:
 
 ---
 
-## 🖥️ Dashboard Preview
+## Dashboard Preview
 
-![Decathlon Retail Performance Dashboard](Performance Overview.png)
-
-*(Screenshot ko repo me `dashboard.png` naam se upload kar dena)*
+![Decathlon Retail Performance Dashboard](Performance%20Overview.png)
 
 ---
 
-## 📌 Key Metrics (Dashboard Snapshot)
+## Key Metrics (Dashboard Snapshot)
 
 | Metric | Current YTD | PYTD | YoY |
 |---|---|---|---|
@@ -39,7 +37,7 @@ To build a single-page executive dashboard that answers:
 
 ---
 
-## 🧱 Data Model
+## Data Model
 
 - **Fact table:** `sales` (Purchase_Date, Net_Sales_INR, Gross_Profit_INR, Quantity, Returned_Qty, Order_ID, Product_Tier, Brand_Label, Sport, Store_Name, Payment_Method, State/Region)
 - **Date table:** `'Date Table'` — marked as date table, connected to `sales[Purchase_Date]`
@@ -47,9 +45,9 @@ To build a single-page executive dashboard that answers:
 
 ---
 
-## 🧮 DAX Highlights (34 Measures)
+## DAX Highlights (34 Measures)
 
-Full DAX reference is in [`DAX_Measures.xlsx`](DAX_Measures.xlsx).
+Full DAX reference is in [`Dax_s.xlsx`](Dax_s.xlsx).
 
 Key patterns used:
 
@@ -59,14 +57,14 @@ Key patterns used:
 | **PYTD** | `Net sales pytd` | Dynamic cutoff using `EDATE(MAX(Purchase_Date), -12)` + `REMOVEFILTERS()` |
 | **YoY %** | `Net sales YOY` | `DIVIDE(YTD - PYTD, PYTD)` |
 | **Margin YoY (pp)** | `Gross Margin YOY` | Difference in percentage points |
-| **Conditional display** | `Sales Yoy Display` | `SWITCH(TRUE(), ...)` + arrow symbols (▲/▼) + `FORMAT()` |
+| **Conditional display** | `Sales Yoy Display` | `SWITCH(TRUE(), ...)` + arrow symbols + `FORMAT()` |
 | **CY vs PY monthly trend** | `CY sales`, `PY sales` | `VALUES(Month Number)` + `ALL('Date Table')` + date range filter |
 
 **Net Units Sold** is calculated as `SUM(Quantity) - SUM(Returned_Qty)` — returns are netted out, not ignored.
 
 ---
 
-## 📈 Visuals Used
+## Visuals Used
 
 1. **KPI Cards (6)** — Net Sales YTD, Net Gross Profit, Gross Margin YTD, Net Units Sold, Net Orders, Net AOV — each with PYTD and YoY display measures
 2. **Monthly Net Sales Trend** — CY vs PY line chart
@@ -78,7 +76,7 @@ Key patterns used:
 
 ---
 
-## 🛠️ Tools Used
+## Tools Used
 
 - **Power BI Desktop** — data modeling, DAX, visualization
 - **Power Query** — data cleaning & transformation
@@ -86,4 +84,4 @@ Key patterns used:
 
 ---
 
-## 📂 Repository Contents
+## Repository Contents
